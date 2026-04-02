@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { EpisodeList } from "@/components/episode-list"
-import { AnimeCarousel } from "@/components/anime-carousel"
+import { AnimeGrid } from "@/components/anime-grid"
 import { getAnimeById, getEpisodesByAnimeId, getRelatedAnime, GENRES } from "@/lib/data/anime"
 
 export default async function AnimeDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -124,8 +124,13 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ id
         {/* Related */}
         {related.length > 0 && (
           <section className="mt-8">
-            <h2 className="mb-4 text-xl font-bold">Related Anime</h2>
-            <AnimeCarousel animeList={related} />
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-xl font-bold">Related Anime</h2>
+              <Link href="/browse" className="text-sm text-muted-foreground hover:text-foreground">
+                See More
+              </Link>
+            </div>
+            <AnimeGrid animeList={related} />
           </section>
         )}
       </div>

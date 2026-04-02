@@ -1,5 +1,6 @@
+import Link from "next/link"
 import { HeroBanner } from "@/components/hero-banner"
-import { AnimeCarousel } from "@/components/anime-carousel"
+import { AnimeGrid } from "@/components/anime-grid"
 import { ContinueWatching } from "@/components/continue-watching"
 import { ANIME_LIST, getTrendingAnime, getRecentlyAdded, DUMMY_CONTINUE_WATCHING } from "@/lib/data/anime"
 
@@ -24,28 +25,53 @@ export default function HomePage() {
         )}
 
         <section>
-          <h2 className="mb-4 text-xl font-bold">Trending Now</h2>
-          <AnimeCarousel animeList={trending} />
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Trending Now</h2>
+            <Link href="/browse" className="text-sm text-muted-foreground hover:text-foreground">
+              See More
+            </Link>
+          </div>
+          <AnimeGrid animeList={trending} />
         </section>
 
         <section>
-          <h2 className="mb-4 text-xl font-bold">Recently Added</h2>
-          <AnimeCarousel animeList={recent} />
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Recently Added</h2>
+            <Link href="/browse" className="text-sm text-muted-foreground hover:text-foreground">
+              See More
+            </Link>
+          </div>
+          <AnimeGrid animeList={recent} />
         </section>
 
         <section>
-          <h2 className="mb-4 text-xl font-bold">Action</h2>
-          <AnimeCarousel animeList={actionAnime} />
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Action</h2>
+            <Link href="/browse?genre=action" className="text-sm text-muted-foreground hover:text-foreground">
+              See More
+            </Link>
+          </div>
+          <AnimeGrid animeList={actionAnime} />
         </section>
 
         <section>
-          <h2 className="mb-4 text-xl font-bold">Romance</h2>
-          <AnimeCarousel animeList={romanceAnime} />
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Romance</h2>
+            <Link href="/browse?genre=romance" className="text-sm text-muted-foreground hover:text-foreground">
+              See More
+            </Link>
+          </div>
+          <AnimeGrid animeList={romanceAnime} />
         </section>
 
         <section>
-          <h2 className="mb-4 text-xl font-bold">Comedy</h2>
-          <AnimeCarousel animeList={comedyAnime} />
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Comedy</h2>
+            <Link href="/browse?genre=comedy" className="text-sm text-muted-foreground hover:text-foreground">
+              See More
+            </Link>
+          </div>
+          <AnimeGrid animeList={comedyAnime} />
         </section>
       </div>
     </div>

@@ -34,7 +34,7 @@ export function AnimeCarousel({ animeList }: { animeList: Anime[] }) {
       <Button
         variant="secondary"
         size="icon"
-        className="absolute -left-3 top-1/2 z-10 hidden -translate-y-1/2 opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:flex"
+        className="absolute -left-3 top-1/2 z-10 hidden -translate-y-1/2 opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:flex active:translate-y-0"
         onClick={() => scroll("left")}
       >
         <ChevronLeft className="h-4 w-4" />
@@ -42,7 +42,7 @@ export function AnimeCarousel({ animeList }: { animeList: Anime[] }) {
       <Button
         variant="secondary"
         size="icon"
-        className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:flex"
+        className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:flex active:translate-y-0"
         onClick={() => scroll("right")}
       >
         <ChevronRight className="h-4 w-4" />
