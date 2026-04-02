@@ -7,12 +7,12 @@ import { DUMMY_CONTINUE_WATCHING } from "@/lib/data/anime"
 
 export function ContinueWatching() {
   return (
-    <div className="flex gap-4 overflow-x-auto pb-2" style={{ scrollbarWidth: "none" }}>
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {DUMMY_CONTINUE_WATCHING.map((item) => (
         <Link
           key={`${item.anime.id}-${item.episode.number}`}
           href={`/watch/${item.anime.id}/${item.episode.number}`}
-          className="group w-[280px] shrink-0 sm:w-[320px]"
+          className="group"
         >
           <Card className="overflow-hidden p-0">
             <div className="relative">

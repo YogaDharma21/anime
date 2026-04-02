@@ -20,10 +20,10 @@ export const GENRES: Genre[] = [
 ]
 
 const getCoverImage = (id: number, label: string) =>
-  `https://placehold.co/300x420/1a1a2e/e0e0e0?text=${encodeURIComponent(label)}`
+  `https://picsum.photos/seed/${label.replace(/\s+/g, "-").toLowerCase()}/300/420`
 
 const getBannerImage = (id: number, label: string = "Banner") =>
-  `https://placehold.co/1200x400/1a1a2e/e0e0e0?text=${encodeURIComponent(label)}`
+  `https://picsum.photos/seed/${label.replace(/\s+/g, "-").toLowerCase()}-banner/1200/400`
 
 export const ANIME_LIST: Anime[] = [
   {
@@ -469,7 +469,7 @@ function generateEpisodes(anime: Anime): Episode[] {
       animeId: anime.id,
       number: i + 1,
       title: titles[i] ?? `Episode ${i + 1}`,
-      thumbnail: `https://placehold.co/320x180/1a1a2e/e0e0e0?text=Ep+${i + 1}`,
+      thumbnail: `https://picsum.photos/seed/${anime.id}-ep-${i + 1}/320/180`,
       duration: anime.type === "Movie" ? anime.duration : "24 min",
       videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     })
@@ -530,7 +530,7 @@ export function getRelatedAnime(animeId: string): Anime[] {
 export const DUMMY_USER: User = {
   name: "Tanjiro Kamado",
   email: "tanjiro@slayer.corp",
-  avatar: "https://placehold.co/200x200/1a1a2e/e0e0e0?text=User",
+  avatar: "https://picsum.photos/seed/user-avatar/200/200",
 }
 
 export const DUMMY_WATCHLIST: string[] = [

@@ -5,7 +5,6 @@ import { FeaturesSection } from "@/components/features-section"
 import { HowItWorks } from "@/components/how-it-works"
 import { StatsBar } from "@/components/stats-bar"
 import { CtaBanner } from "@/components/cta-banner"
-import { Footer } from "@/components/footer"
 
 export default function Page() {
   return (
@@ -19,7 +18,6 @@ export default function Page() {
         <HowItWorks />
         <CtaBanner />
       </main>
-      <Footer />
     </>
   )
 }

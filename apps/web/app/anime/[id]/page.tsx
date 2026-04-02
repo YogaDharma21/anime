@@ -25,7 +25,7 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ id
   return (
     <div>
       {/* Banner */}
-      <div className="relative h-[200px] w-full sm:h-[280px] md:h-[350px]">
+      <div className="relative h-[200px] w-full sm:h-[280px] md:h-[350px] -z-10">
         <img
           src={anime.bannerImage}
           alt={anime.englishTitle}
@@ -35,15 +35,19 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ id
       </div>
 
       <div className="container mx-auto -mt-24 px-4 pb-8">
-        <div className="flex flex-col gap-6 md:flex-row">
-          {/* Cover + actions */}
-          <div className="shrink-0">
+        <div className="flex flex-col md:flex-row md:items-start md:gap-8">
+          {/* Cover + title + actions */}
+          <div className="flex shrink-0 flex-col items-center md:items-start">
             <img
               src={anime.coverImage}
               alt={anime.englishTitle}
               className="h-[250px] w-[180px] rounded-lg object-cover shadow-lg sm:h-[300px] sm:w-[210px]"
             />
-            <div className="mt-4 flex flex-col gap-2">
+            <div className="mt-4 w-[180px] sm:w-[210px]">
+              <h1 className="text-xl font-bold text-center md:text-left leading-tight">{anime.englishTitle}</h1>
+              <p className="text-sm text-muted-foreground text-center md:text-left mt-1">{anime.title}</p>
+            </div>
+            <div className="mt-4 w-[180px] sm:w-[210px]">
               <Link href={`/watch/${anime.id}/1`}>
                 <Button className="w-full">
                   <Play className="mr-2 h-4 w-4" />
@@ -55,10 +59,7 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ id
 
           {/* Info */}
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold sm:text-3xl">{anime.englishTitle}</h1>
-            <p className="mt-1 text-sm text-muted-foreground">{anime.title}</p>
-
-            <div className="mt-3 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Badge variant="secondary" className="gap-1">
                 <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                 {anime.rating}
